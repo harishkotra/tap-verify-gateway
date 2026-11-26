@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tap-verify-gateway
+    environment:
+      - PORT=3000
+      - UPSTREAM_URL=http://upstream:8080
+      - PUBLIC_ORIGIN=https://app.visacli.sh
+      - REGISTRY_ORIGIN=https://auth.visacli.sh
+      - ACCEPTED_TRIDS=
+      - LOG_DECISIONS=true
+    ports:
+      - "3000:3000"
+    depends_on:
+      - upstream
+
+  upstream:
+    image: httpbin/httpbin
+    container_name: tap-gateway-upstream
+    ports:
+      - "8080:80"
